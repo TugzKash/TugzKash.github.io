@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Yugansh Kashyap — Data & Finance Analyst</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --cream:    #faf8f4;
+  --cream2:   #f4f0e8;
+  --cream3:   #ede8dc;
+  --white:    #ffffff;
+  --gold:     #b8935a;
+  --gold2:    #9a7540;
+  --gold-lt:  #f0e6d4;
+  --gold-mid: #dbc99a;
+  --slate:    #2c3444;
+  --slate2:   #3d4760;
+  --slate3:   #8492a8;
+  --slate4:   #b8c3d4;
+  --slate5:   #dce3ee;
+  --text:     #1e2433;
+  --text2:    #4a5568;
+  --text3:    #8492a8;
+  --rule:     #ddd5c4;
+  --serif:    'Cormorant Garamond', Georgia, serif;
+  --sans:     'Jost', system-ui, sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--cream);color:var(--text);font-family:var(--sans);font-size:15px;line-height:1.7;overflow-x:hidden}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(250,248,244,0.96);backdrop-filter:blur(16px);border-bottom:1px solid var(--rule);padding:0 3rem;display:flex;align-items:center;justify-content:space-between;height:60px}
+.nav-logo{font-family:var(--serif);font-size:1.2rem;font-weight:500;color:var(--text)}
+.nav-logo em{color:var(--gold);font-style:italic}
+.nav-links{display:flex;gap:2.4rem;list-style:none}
+.nav-links a{font-size:11px;font-weight:500;letter-spacing:0.14em;text-transform:uppercase;color:var(--text3);text-decoration:none;transition:color 0.2s}
+.nav-links a:hover{color:var(--gold)}
+.nav-cta{font-size:11px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold2);border:1px solid var(--gold-mid);background:var(--gold-lt);padding:7px 18px;border-radius:3px;text-decoration:none;transition:all 0.2s}
+.nav-cta:hover{background:var(--gold);color:var(--white);border-color:var(--gold)}
+
+/* LAYOUT */
+section{position:relative}
+.container{max-width:1140px;margin:0 auto;padding:0 3rem}
+
+/* HERO */
+#hero{min-height:100vh;display:flex;align-items:center;padding:80px 0 60px;background:var(--white);position:relative;overflow:hidden}
+#hero::before{content:'';position:absolute;right:-60px;top:0;bottom:0;width:50%;background:var(--cream);clip-path:polygon(8% 0,100% 0,100% 100%,0% 100%)}
+.hero-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:6rem;align-items:center;position:relative;z-index:1}
+.hero-eyebrow{display:flex;align-items:center;gap:12px;font-size:10px;font-weight:600;letter-spacing:0.22em;text-transform:uppercase;color:var(--gold);margin-bottom:1.4rem}
+.hero-eyebrow::before{content:'';width:28px;height:1px;background:var(--gold-mid)}
+h1{font-family:var(--serif);font-size:clamp(3.4rem,5.5vw,5.2rem);font-weight:400;line-height:1.06;color:var(--text);margin-bottom:0.4rem;letter-spacing:-0.01em}
+h1 em{color:var(--gold);font-style:italic}
+.hero-role{font-size:11px;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:var(--text3);margin-bottom:2rem}
+.hero-summary{font-size:15px;font-weight:300;color:var(--text2);line-height:1.85;max-width:500px;margin-bottom:2.8rem}
+.hero-summary strong{color:var(--text);font-weight:500}
+.hero-pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:3rem}
+.pill{font-size:10px;font-weight:500;letter-spacing:0.08em;padding:6px 14px;border-radius:2px;border:1px solid}
+.pill.gold{color:var(--gold2);border-color:var(--gold-mid);background:var(--gold-lt)}
+.pill.slate{color:var(--slate2);border-color:var(--slate5);background:var(--white)}
+.hero-actions{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.btn-primary{display:inline-flex;align-items:center;gap:8px;padding:13px 30px;font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;text-decoration:none;background:var(--slate);color:var(--white);border:1px solid var(--slate);border-radius:3px;transition:all 0.22s}
+.btn-primary:hover{background:var(--text);border-color:var(--text)}
+.btn-secondary{display:inline-flex;align-items:center;gap:8px;padding:13px 28px;font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;text-decoration:none;color:var(--gold2);border:1px solid var(--gold-mid);border-radius:3px;background:transparent;transition:all 0.22s}
+.btn-secondary:hover{background:var(--gold-lt)}
+
+/* HERO CARD */
+.hero-card{background:var(--white);border:1px solid var(--rule);border-radius:6px;overflow:hidden;box-shadow:0 4px 40px rgba(44,52,68,0.08),0 1px 4px rgba(44,52,68,0.04)}
+.hc-accent{height:3px;background:linear-gradient(90deg,var(--gold),var(--gold-mid),transparent)}
+.hc-profile{padding:2rem 2rem 1.5rem;display:flex;align-items:center;gap:1.2rem;border-bottom:1px solid var(--rule)}
+.hc-monogram{width:56px;height:56px;border-radius:50%;background:var(--gold-lt);border:2px solid var(--gold-mid);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:1.4rem;font-style:italic;color:var(--gold2);flex-shrink:0}
+.hc-name{font-family:var(--serif);font-size:1.15rem;font-weight:500;color:var(--text);line-height:1.2}
+.hc-title{font-size:10px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--text3);margin-top:3px}
+.hc-metrics{display:grid;grid-template-columns:1fr 1fr 1fr;border-bottom:1px solid var(--rule)}
+.hc-metric{padding:1.2rem 1rem;text-align:center;border-right:1px solid var(--rule)}
+.hc-metric:last-child{border-right:none}
+.hm-num{font-family:var(--serif);font-size:1.8rem;font-weight:400;font-style:italic;color:var(--gold);line-height:1}
+.hm-label{font-size:9px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--text3);margin-top:4px}
+.hc-details{padding:0.4rem 0}
+.hc-row{display:flex;align-items:center;gap:12px;padding:10px 1.5rem;border-bottom:1px solid var(--cream2);transition:background 0.15s}
+.hc-row:last-child{border-bottom:none}
+.hc-row:hover{background:var(--cream)}
+.hc-icon{font-size:11px;color:var(--gold);width:14px;text-align:center;flex-shrink:0}
+.hc-key{font-size:9px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--text3);min-width:72px}
+.hc-val{font-size:12px;color:var(--text2);font-weight:300}
+.hc-val.active{color:var(--gold2);font-weight:500}
+
+/* SECTION HEADERS */
+.eyebrow{font-size:10px;font-weight:600;letter-spacing:0.22em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;display:flex;align-items:center;gap:10px}
+.eyebrow::before{content:'';width:20px;height:1px;background:var(--gold-mid)}
+h2{font-family:var(--serif);font-size:2.6rem;font-weight:400;line-height:1.1;color:var(--text);letter-spacing:-0.01em}
+h2 em{color:var(--gold);font-style:italic}
+.h-rule{width:44px;height:1px;background:linear-gradient(90deg,var(--gold-mid),transparent);margin-top:14px}
+
+/* ABOUT */
+#about{padding:110px 0;background:var(--cream)}
+.about-layout{display:grid;grid-template-columns:1.1fr 1fr;gap:6rem;align-items:start}
+.about-prose p{font-size:15px;font-weight:300;color:var(--text2);line-height:1.9;margin-bottom:1.1rem}
+.about-prose p strong{color:var(--text);font-weight:500}
+.about-prose p:first-child{font-family:var(--serif);font-size:1.15rem;font-weight:400;line-height:1.85;color:var(--text)}
+.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:4px;overflow:hidden;margin-top:2.5rem}
+.stat-cell{background:var(--white);padding:1.4rem 1.2rem}
+.sc-num{font-family:var(--serif);font-size:2rem;font-style:italic;color:var(--gold);line-height:1;font-weight:400}
+.sc-label{font-size:9px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--text3);margin-top:5px}
+.expertise{list-style:none;margin-top:0.5rem}
+.exp-item{padding:18px 0;border-bottom:1px solid var(--rule);display:flex;gap:16px}
+.exp-item:first-child{padding-top:0}
+.exp-item:last-child{border-bottom:none}
+.ei-line{width:1px;background:linear-gradient(180deg,var(--gold),transparent);flex-shrink:0;margin-top:4px;min-height:40px}
+.ei-heading{font-size:14px;font-weight:600;color:var(--text);margin-bottom:4px;letter-spacing:0.01em}
+.ei-body{font-size:13px;font-weight:300;color:var(--text2);line-height:1.65}
+
+/* EXPERIENCE */
+#experience{padding:110px 0;background:var(--white)}
+.exp-list-outer{display:flex;flex-direction:column;gap:1.5rem}
+.exp-card{border:1px solid var(--rule);border-radius:4px;overflow:hidden;background:var(--white);transition:box-shadow 0.25s,border-color 0.25s}
+.exp-card:hover{border-color:var(--gold-mid);box-shadow:0 4px 32px rgba(184,147,90,0.08)}
+.exp-card.current{border-color:var(--gold-mid)}
+.exp-card-top{display:flex;justify-content:space-between;align-items:flex-start;padding:1.6rem 2rem 1.2rem;gap:1.5rem}
+.exp-card.current .exp-card-top{background:linear-gradient(135deg,var(--gold-lt) 0%,var(--white) 60%);border-bottom:1px solid var(--rule)}
+.exp-badge{display:flex;align-items:center;gap:6px;font-size:9px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold2);background:var(--gold-lt);border:1px solid var(--gold-mid);padding:4px 10px;border-radius:2px;white-space:nowrap;flex-shrink:0}
+.exp-badge::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--gold)}
+.exp-period{font-size:10px;font-weight:500;letter-spacing:0.08em;color:var(--text3);background:var(--cream2);border:1px solid var(--rule);padding:4px 10px;border-radius:2px;white-space:nowrap;flex-shrink:0}
+.exp-title{font-size:1rem;font-weight:600;color:var(--text);margin-bottom:3px;letter-spacing:0.01em}
+.exp-company{font-size:13px;color:var(--gold2);font-weight:500}
+.exp-loc{font-size:11px;color:var(--text3);margin-top:2px;font-weight:300}
+.exp-body{padding:1.2rem 2rem 0.8rem;border-top:1px solid var(--cream2)}
+.exp-body ul{list-style:none}
+.exp-body li{position:relative;padding-left:1.1rem;font-size:13px;font-weight:300;color:var(--text2);line-height:1.7;margin-bottom:8px}
+.exp-body li::before{content:'';position:absolute;left:0;top:9px;width:4px;height:1px;background:var(--gold-mid)}
+.exp-body li strong{color:var(--text);font-weight:500}
+.exp-chips{display:flex;flex-wrap:wrap;gap:6px;padding:0.8rem 2rem 1.4rem}
+.chip{font-size:9px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;padding:4px 9px;border-radius:2px;border:1px solid var(--slate5);color:var(--slate3);background:var(--cream)}
+.chip.accent{color:var(--gold2);border-color:var(--gold-mid);background:var(--gold-lt)}
+
+/* SKILLS */
+#skills{padding:110px 0;background:var(--cream)}
+.skills-layout{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start}
+.sg-title{font-size:10px;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;color:var(--text3);padding-bottom:10px;border-bottom:1px solid var(--rule);margin-bottom:1.2rem;margin-top:2rem}
+.sg-title:first-child{margin-top:0}
+.skill-row{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.sr-label{font-size:12px;font-weight:400;color:var(--text2);min-width:136px}
+.sr-track{flex:1;height:2px;background:var(--cream3);border-radius:1px;overflow:hidden}
+.sr-fill{height:100%;border-radius:1px;background:linear-gradient(90deg,var(--gold2),var(--gold))}
+.sr-fill.alt{background:linear-gradient(90deg,var(--slate2),var(--slate3))}
+.sr-pct{font-size:10px;color:var(--text3);min-width:28px;text-align:right;font-weight:500}
+.domain-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:2rem}
+.dtag{font-size:11px;font-weight:400;padding:7px 14px;border-radius:3px;background:var(--white);border:1px solid var(--rule);color:var(--text2);letter-spacing:0.02em;transition:all 0.18s;cursor:default}
+.dtag:hover{border-color:var(--gold-mid);color:var(--gold2);background:var(--gold-lt)}
+
+/* EDUCATION */
+#education{padding:110px 0;background:var(--white)}
+.edu-cert-layout{display:grid;grid-template-columns:1.1fr 1fr;gap:6rem;align-items:start}
+.edu-entry{display:flex;gap:1.5rem;padding:1.4rem 0;border-bottom:1px solid var(--rule)}
+.edu-entry:last-child{border-bottom:none}
+.edu-year{font-family:var(--serif);font-size:1.1rem;font-style:italic;color:var(--gold);min-width:44px;padding-top:2px}
+.edu-degree{font-size:14px;font-weight:600;color:var(--text);margin-bottom:3px;line-height:1.3}
+.edu-school{font-size:12px;color:var(--text2);font-weight:400}
+.edu-loc{font-size:11px;color:var(--text3);margin-top:2px;font-weight:300}
+.cert-panel{border:1px solid var(--rule);border-radius:4px;overflow:hidden}
+.cert-head{padding:12px 18px;font-size:9px;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;color:var(--text3);background:var(--cream2);border-bottom:1px solid var(--rule)}
+.cert-entry{display:flex;align-items:center;gap:12px;padding:12px 18px;border-bottom:1px solid var(--cream2);transition:background 0.15s}
+.cert-entry:last-child{border-bottom:none}
+.cert-entry:hover{background:var(--cream)}
+.cert-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+.cert-dot.gold{background:var(--gold)}
+.cert-dot.slate{background:var(--slate3)}
+.cert-name{font-size:12px;font-weight:500;color:var(--text);flex:1}
+.cert-org{font-size:9px;font-weight:600;color:var(--text3);letter-spacing:0.08em;text-transform:uppercase}
+.recognition-strip{display:flex;flex-direction:column;gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:4px;overflow:hidden;margin-top:1.5rem}
+.rec-item{background:var(--white);padding:12px 18px;display:flex;align-items:center;gap:12px}
+.rec-icon{width:28px;height:28px;border-radius:3px;background:var(--gold-lt);border:1px solid var(--gold-mid);display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--gold);flex-shrink:0}
+.rec-label{font-size:12px;font-weight:500;color:var(--text)}
+.rec-sub{font-size:10px;color:var(--text3);margin-top:1px;font-weight:300}
+
+/* CONTACT */
+#contact{padding:110px 0;background:var(--cream)}
+.contact-layout{display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:start}
+.contact-intro{font-family:var(--serif);font-size:1.1rem;font-weight:400;color:var(--text);line-height:1.8;margin-bottom:2rem}
+.contact-links{display:flex;flex-direction:column;gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:4px;overflow:hidden}
+.clink{display:flex;align-items:center;gap:14px;padding:15px 18px;background:var(--white);text-decoration:none;transition:background 0.15s}
+.clink:hover{background:var(--gold-lt)}
+.clink-icon{width:34px;height:34px;border-radius:3px;background:var(--cream2);border:1px solid var(--rule);display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--gold2);flex-shrink:0;transition:all 0.15s}
+.clink:hover .clink-icon{background:var(--gold-lt);border-color:var(--gold-mid)}
+.clink-label{font-size:9px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--text3)}
+.clink-val{font-size:13px;color:var(--text2);margin-top:1px;font-weight:300}
+.clink-arrow{font-size:12px;color:var(--text3);margin-left:auto;transition:transform 0.15s,color 0.15s}
+.clink:hover .clink-arrow{transform:translateX(4px);color:var(--gold)}
+.profile-summary{border:1px solid var(--rule);border-radius:4px;overflow:hidden}
+.ps-head{background:var(--gold-lt);border-bottom:1px solid var(--gold-mid);padding:14px 20px;display:flex;align-items:center;gap:10px}
+.ps-monogram{width:38px;height:38px;border-radius:50%;background:var(--white);border:1px solid var(--gold-mid);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:1rem;font-style:italic;color:var(--gold2)}
+.ps-name{font-size:14px;font-weight:600;color:var(--text)}
+.ps-sub{font-size:10px;color:var(--text3);font-weight:400;margin-top:1px}
+.ps-row{display:flex;justify-content:space-between;align-items:center;padding:11px 20px;border-bottom:1px solid var(--cream2)}
+.ps-row:last-child{border-bottom:none}
+.ps-key{font-size:10px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--text3)}
+.ps-val{font-size:12px;color:var(--text);font-weight:500;text-align:right}
+.ps-val.highlight{color:var(--gold2)}
+.lang-row{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:4px;overflow:hidden;margin-top:1.5rem}
+.lang-box{background:var(--white);padding:1.2rem;text-align:center}
+.lang-name{font-family:var(--serif);font-size:1.1rem;font-style:italic;color:var(--text)}
+.lang-lvl{font-size:9px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--text3);margin-top:3px}
+
+/* FOOTER */
+footer{background:var(--slate);border-top:1px solid rgba(255,255,255,0.08);padding:2.5rem 3rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.footer-logo{font-family:var(--serif);font-size:1.1rem;font-style:italic;color:var(--gold-mid)}
+.footer-text{font-size:11px;color:rgba(255,255,255,0.3)}
+.footer-text span{color:var(--gold-mid)}
+.footer-links{display:flex;gap:2rem}
+.footer-links a{font-size:10px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.35);text-decoration:none;transition:color 0.2s}
+.footer-links a:hover{color:var(--gold-mid)}
+
+/* ANIMATIONS */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity 0.7s ease,transform 0.7s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* RESPONSIVE */
+@media(max-width:860px){
+  .hero-grid,.about-layout,.skills-layout,.edu-cert-layout,.contact-layout{grid-template-columns:1fr}
+  #hero::before{display:none}
+  nav .nav-links{display:none}
+  h1{font-size:3rem}
+  h2{font-size:2rem}
+  .container{padding:0 1.5rem}
+  nav{padding:0 1.5rem}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Yugansh <em>Kashyap</em></div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="mailto:kashyap.yug@gmail.com" class="nav-cta">Hire Me</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <div class="hero-eyebrow">Data &amp; Finance Analyst · Dubai, UAE</div>
+        <h1>Yugansh<br><em>Kashyap</em></h1>
+        <div class="hero-role">FP&amp;A · Investment Analysis · Data Engineering</div>
+        <p class="hero-summary">
+          An experienced analyst bridging <strong>financial expertise</strong> and <strong>data engineering</strong> — transforming complex financial data into strategic insight across investment management, FP&amp;A, and venture capital.
+        </p>
+        <div class="hero-pills">
+          <span class="pill gold">Azure &amp; Databricks</span>
+          <span class="pill gold">CFA Level I Candidate</span>
+          <span class="pill slate">Masters — Applied Finance</span>
+          <span class="pill slate">FP&amp;A &amp; Revenue Analysis</span>
+          <span class="pill gold">Fund Due Diligence</span>
+          <span class="pill slate">Power BI · SQL</span>
+        </div>
+        <div class="hero-actions">
+          <a href="#contact" class="btn-primary">Get In Touch &nbsp;→</a>
+          <a href="#experience" class="btn-secondary">View Experience</a>
+        </div>
+      </div>
+      <div class="hero-card reveal">
+        <div class="hc-accent"></div>
+        <div class="hc-profile">
+          <div class="hc-monogram">YK</div>
+          <div>
+            <div class="hc-name">Yugansh Kashyap</div>
+            <div class="hc-title">FP&amp;A Data Analyst · Americana Restaurants</div>
+          </div>
+        </div>
+        <div class="hc-metrics">
+          <div class="hc-metric"><div class="hm-num">9+</div><div class="hm-label">Years Exp.</div></div>
+          <div class="hc-metric"><div class="hm-num">3</div><div class="hm-label">Countries</div></div>
+          <div class="hc-metric"><div class="hm-num">6</div><div class="hm-label">Roles</div></div>
+        </div>
+        <div class="hc-details">
+          <div class="hc-row"><span class="hc-icon">◎</span><span class="hc-key">Location</span><span class="hc-val">Dubai, UAE</span></div>
+          <div class="hc-row"><span class="hc-icon">✉</span><span class="hc-key">Email</span><span class="hc-val">kashyap.yug@gmail.com</span></div>
+          <div class="hc-row"><span class="hc-icon">✆</span><span class="hc-key">Phone</span><span class="hc-val">+971 544 966 372</span></div>
+          <div class="hc-row"><span class="hc-icon">◈</span><span class="hc-key">Status</span><span class="hc-val active">Open to Opportunities</span></div>
+          <div class="hc-row"><span class="hc-icon">★</span><span class="hc-key">Pursuing</span><span class="hc-val">CFA Level I · PMP®</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-layout">
+      <div class="reveal">
+        <div class="eyebrow">Profile</div>
+        <h2>Data Meets <em>Finance</em></h2>
+        <div class="h-rule"></div><br><br>
+        <div class="about-prose">
+          <p>A data-driven finance professional with over 9 years of cross-industry experience across mutual fund analysis, FP&amp;A, venture capital research, and financial operations.</p>
+          <p>Currently at <strong>Americana Restaurants</strong>, I lead data engineering and ETL pipeline development on <strong>Azure and Databricks</strong>, transforming raw transaction and revenue data into strategic intelligence for Direct Cost and FP&amp;A teams.</p>
+          <p>My career uniquely bridges <strong>quantitative financial analysis</strong> and <strong>modern data infrastructure</strong> — equally at home writing a fund due diligence report as building a Power BI revenue dashboard.</p>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-cell"><div class="sc-num">9+</div><div class="sc-label">Years of Experience</div></div>
+          <div class="stat-cell"><div class="sc-num">50%+</div><div class="sc-label">Sales Quota Exceeded</div></div>
+          <div class="stat-cell"><div class="sc-num">3</div><div class="sc-label">Academic Degrees</div></div>
+          <div class="stat-cell"><div class="sc-num">6</div><div class="sc-label">Professional Certifications</div></div>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="eyebrow">Core Expertise</div>
+        <ul class="expertise" style="margin-top:2.2rem">
+          <li class="exp-item">
+            <div class="ei-line"></div>
+            <div><div class="ei-heading">FP&amp;A &amp; Revenue Analytics</div><div class="ei-body">Analysing revenue, transactions, and financial metrics to support management strategy and streamline FP&amp;A core processes at enterprise scale.</div></div>
+          </li>
+          <li class="exp-item">
+            <div class="ei-line" style="background:linear-gradient(180deg,var(--slate3),transparent)"></div>
+            <div><div class="ei-heading">Data Engineering &amp; ETL</div><div class="ei-body">Building and optimising data pipelines on Azure and Databricks for accurate reporting, workflow automation, and cross-functional data delivery.</div></div>
+          </li>
+          <li class="exp-item">
+            <div class="ei-line"></div>
+            <div><div class="ei-heading">Investment &amp; Fund Analysis</div><div class="ei-body">Due diligence for OEICs and UCITS funds, market reviews using Morningstar and Capital Economics, fund screening, and portfolio construction support.</div></div>
+          </li>
+          <li class="exp-item">
+            <div class="ei-line" style="background:linear-gradient(180deg,var(--slate3),transparent)"></div>
+            <div><div class="ei-heading">Venture Capital Advisory</div><div class="ei-body">Pitch deck analysis, funding requirement assessment, investor matchmaking, and strategic advisory for startups targeting Angel Networks and VC firms.</div></div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="container">
+    <div class="eyebrow reveal">Career Timeline</div>
+    <h2 class="reveal">Professional <em>Experience</em></h2>
+    <div class="h-rule reveal"></div><br><br>
+    <div class="exp-list-outer">
+
+      <div class="exp-card current reveal">
+        <div class="exp-card-top">
+          <div><div class="exp-title">FP&amp;A Data Analyst</div><div class="exp-company">Americana Restaurants</div><div class="exp-loc">Dubai, United Arab Emirates</div></div>
+          <div style="display:flex;gap:8px;flex-direction:column;align-items:flex-end"><span class="exp-badge">Current Role</span><span class="exp-period">Oct 2023 — Present</span></div>
+        </div>
+        <div class="exp-body"><ul>
+          <li><strong>Data Engineering:</strong> Perform data engineering, analysis, ETL, and data modelling using <strong>Azure and Databricks</strong> to support revenue management strategies.</li>
+          <li><strong>Revenue Analytics:</strong> Analyse revenue, transactions, and key financial metrics to drive strategic decision-making across the organisation.</li>
+          <li><strong>Pipeline Development:</strong> Develop and optimise data pipelines to ensure accurate reporting and cross-functional data availability.</li>
+          <li><strong>Automation:</strong> Collaborate with cross-functional teams to automate workflows, focusing on <strong>Direct Cost and FP&amp;A core processes</strong>.</li>
+        </ul></div>
+        <div class="exp-chips"><span class="chip accent">Azure</span><span class="chip accent">Databricks</span><span class="chip accent">ETL</span><span class="chip accent">Power BI</span><span class="chip">FP&amp;A</span><span class="chip">SQL</span><span class="chip">Data Modelling</span></div>
+      </div>
+
+      <div class="exp-card reveal">
+        <div class="exp-card-top">
+          <div><div class="exp-title">Venture Capital &amp; Investment Analyst</div><div class="exp-company">Freelance · Independent</div><div class="exp-loc">Jaipur, India &amp; Dubai, UAE</div></div>
+          <span class="exp-period">Feb 2023 — Sep 2023</span>
+        </div>
+        <div class="exp-body"><ul>
+          <li>Provided in-depth analysis and strategic advisory for startups seeking funding from <strong>Angel Networks and VC firms</strong>.</li>
+          <li>Evaluated investment opportunities and performed thorough <strong>due diligence</strong> throughout the funding lifecycle.</li>
+          <li>Delivered pitch deck analysis, funding requirement structuring, and <strong>investor matchmaking</strong>.</li>
+        </ul></div>
+        <div class="exp-chips"><span class="chip accent">Due Diligence</span><span class="chip accent">Pitch Analysis</span><span class="chip">VC Research</span><span class="chip">Investor Relations</span></div>
+      </div>
+
+      <div class="exp-card reveal">
+        <div class="exp-card-top">
+          <div><div class="exp-title">Fund Analyst</div><div class="exp-company">AIPM — Asset Intelligence Portfolio Management</div><div class="exp-loc">Chennai, India · Leicester, United Kingdom</div></div>
+          <span class="exp-period">Dec 2021 — Dec 2022</span>
+        </div>
+        <div class="exp-body"><ul>
+          <li>Produced <strong>market reviews and investment outlooks</strong> using Capital Economics and Morningstar Direct data.</li>
+          <li>Created due diligence documents for <strong>OEICs and UCITS funds</strong> with thorough investment opportunity analysis.</li>
+          <li>Conducted daily and monthly reviews of trading activities for performance evaluation and strategy adjustments.</li>
+          <li>Collaborated on <strong>fund matrix development</strong>, sector analysis, and investment strategy formulation.</li>
+          <li>Developed <strong>data-informed investment recommendations</strong> for prospective clients with investment specialists.</li>
+        </ul></div>
+        <div class="exp-chips"><span class="chip accent">Morningstar Direct</span><span class="chip accent">Fund Analysis</span><span class="chip">OEIC · UCITS</span><span class="chip">Due Diligence</span><span class="chip">Portfolio Mgmt</span></div>
+      </div>
+
+      <div class="exp-card reveal">
+        <div class="exp-card-top">
+          <div><div class="exp-title">Operations Analyst</div><div class="exp-company">Abalone Prime Solution LLP</div><div class="exp-loc">Jaipur, India</div></div>
+          <span class="exp-period">Sep 2020 — Nov 2021</span>
+        </div>
+        <div class="exp-body"><ul>
+          <li>Enhanced operational efficiency through streamlined membership processes and meticulous regulatory compliance.</li>
+          <li>Conducted comprehensive internal operations reviews using <strong>data analysis</strong> to identify challenges and propose improvements.</li>
+          <li>Collaborated in board meetings leveraging <strong>data-driven insights</strong> to enhance operational performance.</li>
+        </ul></div>
+        <div class="exp-chips"><span class="chip">Data Analysis</span><span class="chip">Operations</span><span class="chip">Compliance</span></div>
+      </div>
+
+      <div class="exp-card reveal">
+        <div class="exp-card-top">
+          <div><div class="exp-title">Mutual Fund &amp; Operations Analyst</div><div class="exp-company">GCL Securities</div><div class="exp-loc">Jaipur, India</div></div>
+          <span class="exp-period">Aug 2019 — Aug 2020</span>
+        </div>
+        <div class="exp-body"><ul>
+          <li>Drove operational improvements resulting in measurable cost savings and improved profit margins.</li>
+          <li>Developed and implemented <strong>performance improvement strategies</strong> for continuous operations.</li>
+        </ul></div>
+        <div class="exp-chips"><span class="chip accent">Mutual Funds</span><span class="chip">Operations</span><span class="chip">Client Relations</span></div>
+      </div>
+
+      <div class="exp-card reveal">
+        <div class="exp-card-top">
+          <div><div class="exp-title">Data Operations Officer &amp; Operations Executive</div><div class="exp-company">VFS Global · Franklin Templeton Investments</div><div class="exp-loc">Dubai, UAE · Jaipur, India</div></div>
+          <span class="exp-period">Jan 2015 — Feb 2019</span>
+        </div>
+        <div class="exp-body"><ul>
+          <li>Managed client data, CRM systems, and business pipeline at <strong>VFS Global</strong>; consistently exceeded sales quotas.</li>
+          <li>Exceeded sales quotas by <strong>50%</strong> and managed customer engagement through data analysis at Franklin Templeton.</li>
+        </ul></div>
+        <div class="exp-chips"><span class="chip">CRM · Zoho</span><span class="chip">Data Operations</span><span class="chip">Sales Strategy</span></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <div class="skills-layout">
+      <div class="reveal">
+        <div class="eyebrow">Proficiency</div>
+        <h2>Technical <em>Skills</em></h2>
+        <div class="h-rule"></div><br><br>
+
+        <div class="sg-title">Data &amp; Engineering Tools</div>
+        <div class="skill-row"><span class="sr-label">Microsoft Excel</span><div class="sr-track"><div class="sr-fill" style="width:95%"></div></div><span class="sr-pct">95%</span></div>
+        <div class="skill-row"><span class="sr-label">Azure / Databricks</span><div class="sr-track"><div class="sr-fill" style="width:90%"></div></div><span class="sr-pct">90%</span></div>
+        <div class="skill-row"><span class="sr-label">SQL</span><div class="sr-track"><div class="sr-fill" style="width:88%"></div></div><span class="sr-pct">88%</span></div>
+        <div class="skill-row"><span class="sr-label">Power BI</span><div class="sr-track"><div class="sr-fill" style="width:84%"></div></div><span class="sr-pct">84%</span></div>
+        <div class="skill-row"><span class="sr-label">Python (NumPy)</span><div class="sr-track"><div class="sr-fill alt" style="width:76%"></div></div><span class="sr-pct">76%</span></div>
+        <div class="skill-row"><span class="sr-label">E-Views</span><div class="sr-track"><div class="sr-fill alt" style="width:72%"></div></div><span class="sr-pct">72%</span></div>
+
+        <div class="sg-title">Financial Research Tools</div>
+        <div class="skill-row"><span class="sr-label">Morningstar Direct</span><div class="sr-track"><div class="sr-fill" style="width:90%"></div></div><span class="sr-pct">90%</span></div>
+        <div class="skill-row"><span class="sr-label">Capital Economics</span><div class="sr-track"><div class="sr-fill" style="width:86%"></div></div><span class="sr-pct">86%</span></div>
+        <div class="skill-row"><span class="sr-label">Thomson Reuters</span><div class="sr-track"><div class="sr-fill" style="width:82%"></div></div><span class="sr-pct">82%</span></div>
+        <div class="skill-row"><span class="sr-label">Zoho CRM</span><div class="sr-track"><div class="sr-fill alt" style="width:78%"></div></div><span class="sr-pct">78%</span></div>
+      </div>
+
+      <div class="reveal">
+        <div class="eyebrow">Domain</div>
+        <h2>Areas of <em>Expertise</em></h2>
+        <div class="h-rule"></div><br><br>
+        <div class="domain-tags">
+          <span class="dtag">Investment Research</span><span class="dtag">Deal Flow</span><span class="dtag">Data Analysis</span><span class="dtag">Data Management</span><span class="dtag">Market Research</span><span class="dtag">Quantitative Analysis</span><span class="dtag">Portfolio Management</span><span class="dtag">Data Visualisation</span><span class="dtag">Economic Analysis</span><span class="dtag">Due Diligence</span><span class="dtag">Financial Modelling</span><span class="dtag">Fund Analysis</span><span class="dtag">Asset Allocation</span><span class="dtag">Performance Attribution</span><span class="dtag">Fund Screening</span><span class="dtag">Factor Analysis</span><span class="dtag">Revenue Management</span><span class="dtag">ETL Pipelines</span><span class="dtag">FP&amp;A Processes</span><span class="dtag">Data Modelling</span><span class="dtag">Statistical Methods</span><span class="dtag">Financial Analysis</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="container">
+    <div class="edu-cert-layout">
+      <div class="reveal">
+        <div class="eyebrow">Academic</div>
+        <h2>Education &amp; <em>Degrees</em></h2>
+        <div class="h-rule"></div><br><br>
+        <div class="edu-entry"><div class="edu-year">2019</div><div><div class="edu-degree">Masters in Applied Finance: Investing</div><div class="edu-school">University of Wollongong</div><div class="edu-loc">Dubai, UAE</div></div></div>
+        <div class="edu-entry"><div class="edu-year">2016</div><div><div class="edu-degree">Masters of Commerce: Economic Administration &amp; Financial Management</div><div class="edu-school">University of Rajasthan</div><div class="edu-loc">Jaipur, Rajasthan, India</div></div></div>
+        <div class="edu-entry"><div class="edu-year">2014</div><div><div class="edu-degree">Bachelors of Commerce: Accounting &amp; Business Management</div><div class="edu-school">University of Rajasthan</div><div class="edu-loc">Jaipur, Rajasthan, India</div></div></div>
+      </div>
+      <div class="reveal">
+        <div class="eyebrow">Credentials</div>
+        <h2>Certifications <em>&amp; Awards</em></h2>
+        <div class="h-rule"></div><br><br>
+        <div class="cert-panel">
+          <div class="cert-head">Professional Certifications</div>
+          <div class="cert-entry"><div class="cert-dot gold"></div><div class="cert-name">CFA — Level I Candidate</div><div class="cert-org">CFA Institute</div></div>
+          <div class="cert-entry"><div class="cert-dot slate"></div><div class="cert-name">Project Management Professional (PMP®)</div><div class="cert-org">PMI · Pursuing</div></div>
+          <div class="cert-entry"><div class="cert-dot gold"></div><div class="cert-name">Financial Market Module</div><div class="cert-org">NSE India</div></div>
+          <div class="cert-entry"><div class="cert-dot slate"></div><div class="cert-name">Securities Basic Module</div><div class="cert-org">NSE India</div></div>
+          <div class="cert-entry"><div class="cert-dot gold"></div><div class="cert-name">Mutual Fund V — A Distributor</div><div class="cert-org">NISM</div></div>
+          <div class="cert-entry"><div class="cert-dot slate"></div><div class="cert-name">Certified Financial Planning — Retirement</div><div class="cert-org">FPSB</div></div>
+        </div>
+        <div class="recognition-strip">
+          <div class="rec-item"><div class="rec-icon">★</div><div><div class="rec-label">BSE Traders Trophy</div><div class="rec-sub">World Skills Event · IBMC UAE</div></div></div>
+          <div class="rec-item"><div class="rec-icon">◎</div><div><div class="rec-label">Himalayan Yeti Foundation</div><div class="rec-sub">Fundraiser Intern · Community contribution</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-layout">
+      <div class="reveal">
+        <div class="eyebrow">Get in Touch</div>
+        <h2>Let's <em>Connect</em></h2>
+        <div class="h-rule"></div><br><br>
+        <p class="contact-intro">Open to senior FP&amp;A, data analytics, investment analyst, and fund research roles. With experience across UAE, India, and the UK, I bring a global perspective to financial data challenges.</p>
+        <div class="contact-links">
+          <a href="mailto:kashyap.yug@gmail.com" class="clink"><div class="clink-icon">✉</div><div><div class="clink-label">Email</div><div class="clink-val">kashyap.yug@gmail.com</div></div><span class="clink-arrow">→</span></a>
+          <a href="tel:+971544966372" class="clink"><div class="clink-icon">✆</div><div><div class="clink-label">Phone</div><div class="clink-val">+971 544 966 372</div></div><span class="clink-arrow">→</span></a>
+          <a href="#" class="clink"><div class="clink-icon">◎</div><div><div class="clink-label">Location</div><div class="clink-val">Dubai, United Arab Emirates</div></div><span class="clink-arrow">→</span></a>
+        </div>
+        <div class="lang-row">
+          <div class="lang-box"><div class="lang-name">English</div><div class="lang-lvl">Professional Fluency</div></div>
+          <div class="lang-box"><div class="lang-name">Hindi</div><div class="lang-lvl">Native Speaker</div></div>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="eyebrow">Snapshot</div>
+        <h2>At a <em>Glance</em></h2>
+        <div class="h-rule"></div><br><br>
+        <div class="profile-summary">
+          <div class="ps-head"><div class="ps-monogram">YK</div><div><div class="ps-name">Yugansh Kashyap</div><div class="ps-sub">FP&amp;A Data Analyst · Dubai, UAE</div></div></div>
+          <div class="ps-row"><span class="ps-key">Current Role</span><span class="ps-val">FP&amp;A Data Analyst</span></div>
+          <div class="ps-row"><span class="ps-key">Employer</span><span class="ps-val">Americana Restaurants</span></div>
+          <div class="ps-row"><span class="ps-key">Experience</span><span class="ps-val">9+ Years</span></div>
+          <div class="ps-row"><span class="ps-key">Education</span><span class="ps-val">Masters — Applied Finance</span></div>
+          <div class="ps-row"><span class="ps-key">Nationality</span><span class="ps-val">Indian</span></div>
+          <div class="ps-row"><span class="ps-key">Strength</span><span class="ps-val highlight">Finance + Data Engineering</span></div>
+          <div class="ps-row"><span class="ps-key">Pursuing</span><span class="ps-val highlight">CFA Level I · PMP®</span></div>
+          <div class="ps-row"><span class="ps-key">Availability</span><span class="ps-val highlight">Open to Opportunities ✓</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">Yugansh Kashyap</div>
+  <div class="footer-links"><a href="#about">About</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#contact">Contact</a></div>
+  <div class="footer-text">Dubai, UAE · <span>Open to Work</span></div>
+</footer>
+
+<script>
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e,i) => {
+      if(e.isIntersecting){ setTimeout(()=>e.target.classList.add('in'),i*80); io.unobserve(e.target); }
+    });
+  },{threshold:0.08});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
